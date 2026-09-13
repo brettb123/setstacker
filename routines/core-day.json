@@ -1,0 +1,61 @@
+{
+  "id": "core-day",
+  "name": "Just Core Day",
+  "items": [
+    {
+      "type": "superset",
+      "id": "core-superset",
+      "sets": 3,
+      "exercises": [
+        {
+          "type": "exercise",
+          "id": "ab-wheel",
+          "name": "Ab Wheel",
+          "fields": ["reps"],
+          "rest_seconds": 20
+        },
+        {
+          "type": "exercise",
+          "id": "weighted-plank",
+          "name": "Weighted Plank",
+          "fields": ["weight", "time"],
+          "rest_seconds": 20
+        },
+        {
+          "type": "exercise",
+          "id": "heavy-farmers-carry",
+          "name": "Heavy Farmers Carry",
+          "fields": ["weight", "time"],
+          "rest_seconds": 20
+        },
+        {
+          "type": "exercise",
+          "id": "cable-crunch",
+          "name": "Cable Crunch",
+          "fields": ["weight", "reps"],
+          "rest_seconds": 20
+        },
+        {
+          "type": "exercise",
+          "id": "side-plank",
+          "name": "Side Plank",
+          "fields": ["time"],
+          "rest_seconds": 20
+        },
+        {
+          "type": "exercise",
+          "id": "mcgill-curl-up",
+          "name": "McGill Curl Up",
+          "fields": ["reps"],
+          "rest_seconds": 20
+        },
+        {
+          "type": "exercise",
+          "id": "bird-dog",
+          "name": "Bird Dog",
+          "fields": ["reps"]
+        }
+      ]
+    }
+  ]
+}
