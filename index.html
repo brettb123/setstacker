@@ -20,6 +20,7 @@
       --secondary: #64748b;
       --success: #16a34a;
       --danger: #dc2626;
+      --danger-dark: #b91c1c;
       --bg: #f8fafc;
       --surface: #ffffff;
       --text: #1e293b;
@@ -69,6 +70,17 @@
       font-weight: 700;
     }
 
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .progress-title {
+      flex: 1;
+    }
+
     .progress-bar {
       width: 100%;
       height: 4px;
@@ -87,6 +99,22 @@
     .progress-text {
       font-size: 0.875rem;
       color: var(--text-light);
+    }
+
+    .btn-exit {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-light);
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-exit:active {
+      color: var(--danger);
+      background: var(--border);
     }
 
     main {
@@ -131,6 +159,56 @@
 
     .btn-secondary:active {
       background: #475569;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-danger:active {
+      background: #b91c1c;
+    }
+
+    /* Exit Modal */
+    .exit-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .exit-modal {
+      background: var(--surface);
+      border-radius: 0.75rem;
+      padding: 2rem;
+      max-width: 400px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .exit-modal h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    .exit-modal p {
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .exit-modal-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .exit-modal-buttons .btn {
+      flex: 1;
     }
 
     /* Home Screen */
@@ -214,6 +292,27 @@
       font-family: 'Courier New', monospace;
       margin-bottom: 1rem;
       color: var(--primary);
+    }
+
+    .elapsed-time-section {
+      text-align: center;
+      margin: 2rem 0;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .elapsed-label {
+      font-size: 0.875rem;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .elapsed-display {
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: 'Courier New', monospace;
+      color: var(--text-light);
     }
 
     .fields-section {

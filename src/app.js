@@ -98,21 +98,28 @@ export class SetStackerApp {
   _renderRunner(routine) {
     const root = document.getElementById('app');
     this.currentRunner = new WorkoutRunner(parseRoutine(routine));
+    this.exerciseStartTime = null;
+    this.elapsedTimer = null;
 
     const div = document.createElement('div');
     div.className = 'screen runner-screen';
     div.id = 'runner-container';
     root.appendChild(div);
 
-    this.currentRunner.onStepChange = () => this._updateRunnerDisplay();
+    this.currentRunner.onStepChange = () => {
+      this.exerciseStartTime = Date.now();
+      this._updateRunnerDisplay();
+    };
     this.currentRunner.onTimerTick = (time, isComplete) => {
       const timerEl = document.querySelector('.timer-display');
       if (timerEl) timerEl.textContent = time;
     };
     this.currentRunner.onComplete = (workout) => {
+      if (this.elapsedTimer) clearInterval(this.elapsedTimer);
       this.showScreen('summary', this.currentRunner.getSummary());
     };
 
+    this.exerciseStartTime = Date.now();
     this.currentRunner.initializeTimer();
     this._updateRunnerDisplay();
   }
@@ -126,10 +133,15 @@ export class SetStackerApp {
 
     let html = `
       <header>
-        <div class="progress-bar">
-          <div class="progress-fill" style="width: ${progress.percentage}%"></div>
+        <div class="progress-header">
+          <div class="progress-title">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: ${progress.percentage}%"></div>
+            </div>
+            <p class="progress-text">Step ${progress.current} of ${progress.total}</p>
+          </div>
+          <button class="btn-exit" id="exit-btn" title="Exit workout">✕</button>
         </div>
-        <p class="progress-text">Step ${progress.current} of ${progress.total}</p>
       </header>
       <main>
         <div class="step-card">
@@ -151,6 +163,14 @@ export class SetStackerApp {
           ${hasStarted ? `
             <button class="btn btn-secondary" id="pause-timer-btn">${this.currentRunner.timer?.isPaused ? 'Resume' : 'Pause'}</button>
           ` : ''}
+        </div>
+      `;
+    } else {
+      // No timer: show elapsed time clock
+      html += `
+        <div class="elapsed-time-section">
+          <p class="elapsed-label">Time on this exercise</p>
+          <div class="elapsed-display" id="elapsed-time">0:00</div>
         </div>
       `;
     }
@@ -212,6 +232,11 @@ export class SetStackerApp {
       this.currentRunner.skipStep();
     });
 
+    // Exit button
+    document.getElementById('exit-btn')?.addEventListener('click', () => {
+      this._showExitConfirmation();
+    });
+
     // Update timer display
     if (this.currentRunner.timer) {
       const timerEl = document.querySelector('.timer-display');
@@ -219,6 +244,50 @@ export class SetStackerApp {
         timerEl.textContent = formatTime(this.currentRunner.timer.getDisplayTime());
       }
     }
+
+    // Update elapsed time for exercises without timer
+    if (!this.currentRunner.currentStep.timer) {
+      if (this.elapsedTimer) clearInterval(this.elapsedTimer);
+      this.elapsedTimer = setInterval(() => {
+        const elapsedMs = Date.now() - this.exerciseStartTime;
+        const elapsedEl = document.getElementById('elapsed-time');
+        if (elapsedEl) {
+          elapsedEl.textContent = formatTime(elapsedMs);
+        }
+      }, 100);
+    } else if (this.elapsedTimer) {
+      clearInterval(this.elapsedTimer);
+      this.elapsedTimer = null;
+    }
+  }
+
+  _showExitConfirmation() {
+    const root = document.getElementById('app');
+    const overlay = document.createElement('div');
+    overlay.className = 'exit-modal-overlay';
+    overlay.innerHTML = `
+      <div class="exit-modal">
+        <h3>Exit Workout?</h3>
+        <p>Are you sure? Your progress won't be saved.</p>
+        <div class="exit-modal-buttons">
+          <button class="btn btn-secondary" id="exit-no">No, Keep Going</button>
+          <button class="btn btn-danger" id="exit-yes">Yes, End Workout</button>
+        </div>
+      </div>
+    `;
+
+    root.appendChild(overlay);
+
+    document.getElementById('exit-no')?.addEventListener('click', () => {
+      overlay.remove();
+    });
+
+    document.getElementById('exit-yes')?.addEventListener('click', () => {
+      overlay.remove();
+      if (this.elapsedTimer) clearInterval(this.elapsedTimer);
+      if (this.currentRunner.timer) this.currentRunner.timer.pause();
+      this.showScreen('home');
+    });
   }
 
   _renderSummary(summary) {

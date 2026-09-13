@@ -30,7 +30,7 @@ function flattenSteps(items, context = {}) {
           id: `${item.id}-rest`,
           name: 'Rest',
           fields: [],
-          timer: { mode: 'countdown', seconds: item.rest_seconds },
+          timer: { mode: 'countdown_auto', seconds: item.rest_seconds },
           rest_seconds: null,
           set: setNumber,
           supersetIndex: supersetIndex

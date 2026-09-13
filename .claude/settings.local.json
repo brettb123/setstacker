@@ -5,7 +5,8 @@
       "Bash(git commit -m 'Build SetStacker: core logic, state machine, and UI *)",
       "Bash(python3 *)",
       "Skill(claude-in-chrome)",
-      "Bash(git commit -m 'Fix timer display formatting in runner UI *)"
+      "Bash(git commit -m 'Fix timer display formatting in runner UI *)",
+      "Bash(git commit *)"
     ]
   }
 }
