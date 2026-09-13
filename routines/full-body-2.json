@@ -1,0 +1,124 @@
+{
+  "id": "full-body-2",
+  "name": "Full Body 2",
+  "items": [
+    {
+      "type": "superset",
+      "id": "superset-a",
+      "sets": 3,
+      "exercises": [
+        {
+          "type": "exercise",
+          "id": "kb-clean-right",
+          "name": "KB Clean Right",
+          "fields": ["weight", "reps"],
+          "rest_seconds": 15
+        },
+        {
+          "type": "exercise",
+          "id": "kb-clean-left",
+          "name": "KB Clean Left",
+          "fields": ["weight", "reps"],
+          "rest_seconds": 15
+        },
+        {
+          "type": "exercise",
+          "id": "kb-overhead-press-right",
+          "name": "KB Overhead Press Right",
+          "fields": ["weight", "reps"],
+          "rest_seconds": 15
+        },
+        {
+          "type": "exercise",
+          "id": "kb-overhead-press-left",
+          "name": "KB Overhead Press Left",
+          "fields": ["weight", "reps"],
+          "rest_seconds": 15
+        },
+        {
+          "type": "exercise",
+          "id": "pushup",
+          "name": "Push-ups",
+          "fields": ["reps"],
+          "rest_seconds": 45
+        }
+      ]
+    },
+    {
+      "type": "superset",
+      "id": "superset-b",
+      "sets": 3,
+      "exercises": [
+        {
+          "type": "exercise",
+          "id": "bulgarian-split-squat-right",
+          "name": "Bulgarian Split Squat Right",
+          "fields": ["weight", "reps"],
+          "rest_seconds": 15
+        },
+        {
+          "type": "exercise",
+          "id": "bulgarian-split-squat-left",
+          "name": "Bulgarian Split Squat Left",
+          "fields": ["weight", "reps"],
+          "rest_seconds": 15
+        },
+        {
+          "type": "exercise",
+          "id": "ring-row",
+          "name": "Ring Row",
+          "fields": ["reps"],
+          "rest_seconds": 15
+        },
+        {
+          "type": "exercise",
+          "id": "ab-wheel-rollout",
+          "name": "Ab Wheel Rollout",
+          "fields": ["reps"],
+          "rest_seconds": 45
+        }
+      ]
+    },
+    {
+      "type": "superset",
+      "id": "superset-c",
+      "sets": 3,
+      "exercises": [
+        {
+          "type": "exercise",
+          "id": "kb-deadlift",
+          "name": "KB Deadlift",
+          "fields": ["weight", "reps"],
+          "rest_seconds": 20
+        },
+        {
+          "type": "exercise",
+          "id": "suitcase-carry",
+          "name": "Suitcase Carry",
+          "fields": ["weight", "time"],
+          "rest_seconds": 20
+        },
+        {
+          "type": "exercise",
+          "id": "side-plank",
+          "name": "Side Plank",
+          "fields": ["time"],
+          "rest_seconds": 45
+        }
+      ]
+    },
+    {
+      "type": "superset",
+      "id": "superset-d",
+      "sets": 3,
+      "exercises": [
+        {
+          "type": "exercise",
+          "id": "mcgill-curl-up",
+          "name": "McGill Curl Up",
+          "fields": ["reps"]
+        }
+      ]
+    }
+  ]
+}
