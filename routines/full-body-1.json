@@ -23,9 +23,9 @@
         },
         {
           "type": "exercise",
-          "id": "db-row",
-          "name": "Dumbbell Rows",
-          "fields": ["weight", "reps"],
+          "id": "toes-to-bars",
+          "name": "Toes to Bars",
+          "fields": ["reps"],
           "rest_seconds": 45
         }
       ]
@@ -89,13 +89,6 @@
           "id": "palloff-press",
           "name": "Palloff Press",
           "fields": ["weight", "reps"],
-          "rest_seconds": 20
-        },
-        {
-          "type": "exercise",
-          "id": "toes-to-bars",
-          "name": "Toes to Bars",
-          "fields": ["reps"],
           "rest_seconds": 20
         },
         {
