@@ -1,0 +1,124 @@
+{
+  "id": "full-body-1",
+  "name": "Full Body A",
+  "items": [
+    {
+      "type": "superset",
+      "id": "superset-a",
+      "sets": 3,
+      "exercises": [
+        {
+          "type": "exercise",
+          "id": "kb-swing-one-arm",
+          "name": "One Arm KB Swing",
+          "fields": ["weight", "reps"],
+          "rest_seconds": 20
+        },
+        {
+          "type": "exercise",
+          "id": "ring-push-up",
+          "name": "Ring Push Ups",
+          "fields": ["reps"],
+          "rest_seconds": 30
+        },
+        {
+          "type": "exercise",
+          "id": "db-row",
+          "name": "Dumbbell Rows",
+          "fields": ["weight", "reps"],
+          "rest_seconds": 45
+        }
+      ]
+    },
+    {
+      "type": "superset",
+      "id": "superset-b",
+      "sets": 3,
+      "exercises": [
+        {
+          "type": "exercise",
+          "id": "goblet-squat",
+          "name": "Goblet Squats",
+          "fields": ["weight", "reps"],
+          "rest_seconds": 30
+        },
+        {
+          "type": "exercise",
+          "id": "pull-ups",
+          "name": "Pull Ups",
+          "fields": ["reps"],
+          "rest_seconds": 60
+        }
+      ]
+    },
+    {
+      "type": "superset",
+      "id": "superset-c",
+      "sets": 3,
+      "exercises": [
+        {
+          "type": "exercise",
+          "id": "single-leg-rdl-left",
+          "name": "Single Leg RDL Left",
+          "fields": ["weight", "reps"],
+          "rest_seconds": 15
+        },
+        {
+          "type": "exercise",
+          "id": "single-leg-rdl-right",
+          "name": "Single Leg RDL Right",
+          "fields": ["weight", "reps"],
+          "rest_seconds": 15
+        },
+        {
+          "type": "exercise",
+          "id": "ring-fallout",
+          "name": "Ring Fallout",
+          "fields": ["reps"],
+          "rest_seconds": 45
+        }
+      ]
+    },
+    {
+      "type": "superset",
+      "id": "superset-d",
+      "sets": 2,
+      "exercises": [
+        {
+          "type": "exercise",
+          "id": "palloff-press",
+          "name": "Palloff Press",
+          "fields": ["weight", "reps"],
+          "rest_seconds": 20
+        },
+        {
+          "type": "exercise",
+          "id": "toes-to-bars",
+          "name": "Toes to Bars",
+          "fields": ["reps"],
+          "rest_seconds": 20
+        },
+        {
+          "type": "exercise",
+          "id": "bird-dog",
+          "name": "Bird Dog",
+          "fields": ["reps"],
+          "rest_seconds": 15
+        },
+        {
+          "type": "exercise",
+          "id": "turkish-get-up-right",
+          "name": "Turkish Get Up Right",
+          "fields": ["weight", "reps"],
+          "rest_seconds": 30
+        },
+        {
+          "type": "exercise",
+          "id": "turkish-get-up-left",
+          "name": "Turkish Get Up Left",
+          "fields": ["weight", "reps"]
+        }
+      ]
+    }
+  ]
+}
