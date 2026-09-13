@@ -1,5 +1,6 @@
 import { parseRoutine } from './schema.js';
 import { WorkoutRunner } from './runner.js';
+import { formatTime } from './timer.js';
 import { loadHistory, getRoutineStats, exportHistory, importHistory } from './storage.js';
 
 export class SetStackerApp {
@@ -215,7 +216,7 @@ export class SetStackerApp {
     if (this.currentRunner.timer) {
       const timerEl = document.querySelector('.timer-display');
       if (timerEl) {
-        timerEl.textContent = this.currentRunner.timer.getDisplayTime();
+        timerEl.textContent = formatTime(this.currentRunner.timer.getDisplayTime());
       }
     }
   }
