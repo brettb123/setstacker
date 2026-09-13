@@ -1,0 +1,81 @@
+{
+  "id": "push-day",
+  "name": "Push Day",
+  "items": [
+    {
+      "type": "exercise",
+      "id": "warmup-row",
+      "name": "Warmup Row",
+      "fields": ["distance", "time"],
+      "timer": {
+        "mode": "stopwatch"
+      }
+    },
+    {
+      "type": "superset",
+      "id": "chest-shoulders",
+      "sets": 3,
+      "exercises": [
+        {
+          "type": "exercise",
+          "id": "bench-press",
+          "name": "Bench Press",
+          "fields": ["weight", "reps"],
+          "rest_seconds": 20
+        },
+        {
+          "type": "exercise",
+          "id": "shoulder-press",
+          "name": "Shoulder Press",
+          "fields": ["weight", "reps"],
+          "rest_seconds": 60
+        }
+      ]
+    },
+    {
+      "type": "superset",
+      "id": "giant-set",
+      "sets": 2,
+      "exercises": [
+        {
+          "type": "superset",
+          "sets": 2,
+          "exercises": [
+            {
+              "type": "exercise",
+              "id": "pushup",
+              "name": "Pushup",
+              "fields": ["reps"]
+            },
+            {
+              "type": "exercise",
+              "id": "dip",
+              "name": "Dip",
+              "fields": ["reps"]
+            }
+          ]
+        },
+        {
+          "type": "exercise",
+          "id": "plank",
+          "name": "Plank",
+          "fields": [],
+          "timer": {
+            "mode": "countdown",
+            "seconds": 45
+          }
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "id": "rowing-sprint",
+      "name": "Rowing Sprint",
+      "fields": ["distance"],
+      "timer": {
+        "mode": "countdown",
+        "seconds": 120
+      }
+    }
+  ]
+}

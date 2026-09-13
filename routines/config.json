@@ -1,0 +1,7 @@
+{
+  "unit_system": "imperial",
+  "weight_unit": "lb",
+  "distance_unit": "mi",
+  "time_unit": "sec",
+  "routines": ["push-day"]
+}

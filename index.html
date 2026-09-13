@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SetStacker - Workout Tracker PWA">
+  <meta name="theme-color" content="#2563eb">
+  <title>SetStacker</title>
+  <link rel="manifest" href="./manifest.json">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --secondary: #64748b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --text: #f1f5f9;
+        --text-light: #cbd5e1;
+        --border: #334155;
+      }
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    #app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    .screen {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .progress-text {
+      font-size: 0.875rem;
+      color: var(--text-light);
+    }
+
+    main {
+      flex: 1;
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1rem;
+      display: flex;
+      gap: 0.5rem;
+      justify-content: space-between;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      flex: 1;
+    }
+
+    .btn-primary:active {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: white;
+    }
+
+    .btn-secondary:active {
+      background: #475569;
+    }
+
+    /* Home Screen */
+    .home-screen main {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .routines-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .routine-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .routine-info h3 {
+      font-size: 1.125rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .routine-steps {
+      font-size: 0.875rem;
+      color: var(--text-light);
+    }
+
+    .routine-card .btn {
+      flex: 0;
+    }
+
+    .home-footer {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .home-footer .btn {
+      flex: 1;
+    }
+
+    /* Runner Screen */
+    .runner-screen {
+      padding: 0;
+    }
+
+    .runner-screen main {
+      padding: 1.5rem;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+    }
+
+    .step-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .timer-section {
+      text-align: center;
+      margin: 2rem 0;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timer-display {
+      font-size: 3rem;
+      font-weight: 700;
+      font-family: 'Courier New', monospace;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .fields-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .field-group label {
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-transform: capitalize;
+    }
+
+    .field-input {
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .runner-screen footer {
+      gap: 1rem;
+    }
+
+    .runner-screen footer .btn {
+      flex: 1;
+    }
+
+    /* Summary Screen */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .summary-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--success);
+    }
+
+    .summary-stat {
+      font-size: 1.125rem;
+      margin: 0.75rem 0;
+      color: var(--text-light);
+    }
+
+    .summary-date {
+      font-size: 0.875rem;
+      color: var(--text-light);
+      margin-top: 1rem;
+    }
+
+    .summary-screen footer {
+      margin-top: 2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      main {
+        padding: 1rem;
+      }
+
+      header {
+        padding: 1rem;
+      }
+
+      header h1 {
+        font-size: 1.25rem;
+      }
+
+      .btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+      }
+
+      .timer-display {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="screen" style="display:flex; align-items:center; justify-content:center;">
+      <p>Loading...</p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SetStackerApp } from './src/app.js';
+
+    const app = new SetStackerApp();
+    app.initialize().catch(err => {
+      console.error('Failed to initialize app:', err);
+      document.body.innerHTML = `<p>Error loading app: ${err.message}</p>`;
+    });
+
+    window.setstacker = app;
+
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(err => {
+        console.warn('Service worker registration failed:', err);
+      });
+    }
+  </script>
+</body>
+</html>
