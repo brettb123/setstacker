@@ -1,13 +1,13 @@
 const CACHE_NAME = 'setstacker-v1';
 const ASSETS_TO_CACHE = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/src/app.js',
-  '/src/runner.js',
-  '/src/timer.js',
-  '/src/schema.js',
-  '/src/storage.js'
+  './',
+  './index.html',
+  './manifest.json',
+  './src/app.js',
+  './src/runner.js',
+  './src/timer.js',
+  './src/schema.js',
+  './src/storage.js'
 ];
 
 // Install event - cache app shell
@@ -41,7 +41,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
   // Network-first for routines and config (might change)
-  if (url.pathname.startsWith('/routines/')) {
+  if (url.pathname.includes('/routines/')) {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
