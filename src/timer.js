@@ -15,14 +15,11 @@ export class Timer {
   start() {
     if (this.isRunning) return;
 
-    // Auto-start for stopwatch_auto and countdown_auto
-    if (this.mode === 'stopwatch_auto' || this.mode === 'countdown_auto') {
-      this.isRunning = true;
-      this.isPaused = false;
-      this.startTimeMs = Date.now() - this.pausedAtMs;
-      this._tick();
-      this.intervalId = setInterval(() => this._tick(), 100);
-    }
+    this.isRunning = true;
+    this.isPaused = false;
+    this.startTimeMs = Date.now() - this.pausedAtMs;
+    this._tick();
+    this.intervalId = setInterval(() => this._tick(), 100);
   }
 
   resume() {
